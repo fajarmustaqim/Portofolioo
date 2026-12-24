@@ -1,37 +1,58 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
-    <!-- Required meta tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Portofolio Fajar Mustaqim — Information Technology Graduate (IPK 3.77/4.00), Web Developer, Linux &amp; Server Administration Enthusiast.">
+    <meta property="og:title" content="Fajar Mustaqim — Portfolio">
+    <meta property="og:description" content="Information Technology Graduate (IPK 3.77/4.00), Web Developer &amp; Linux Server Enthusiast.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="assets/icon/fm-logo.svg">
+    <title>Fajar Mustaqim — Portfolio</title>
 
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-BmbxuPwQa2lc/FVzBcNJ7UAyJxM6wuqIj61tLrc4wSX0szH/Ev+nYRRuWlolflfl" crossorigin="anonymous">
-    <!-- my css -->
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/jarallax.css">
-
-    <title>Website Portfolio</title>
-    
   </head>
   <body>
+    <!-- Soft Ambient Background Shapes -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="ambient-orb orb-1"></div>
+      <div class="ambient-orb orb-2"></div>
+      <div class="ambient-orb orb-3"></div>
+    </div>
+
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNavbar">
       <div class="container">
-        <!-- Brand -->
-        <h4 class="navbar-brand">Welcome to Portofolio</h4>
-      
-        <!-- Toggler/collapsibe Button -->
-        <div class="navbar-toggler collapsed" data-toggle="collapse" data-target="#collapsibleNavbar">
+        <a class="navbar-brand" href="#home" aria-label="Fajar Mustaqim Home">
+          <span class="brand-logo-wrap">
+            <img src="assets/icon/fm-logo.svg" alt="FM Logo" class="brand-logo-img" width="40" height="40">
+          </span>
+          <span class="brand-copy">
+            <span class="brand-text">Fajar Mustaqim</span>
+            <span class="brand-role">Web &amp; Server Dev</span>
+          </span>
+        </a>
+
+        <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar" aria-controls="collapsibleNavbar" aria-expanded="false" aria-label="Toggle navigation">
           <span class="bar"></span>
           <span class="bar"></span>
           <span class="bar"></span>
-        </div>
-        <!-- Navbar links -->
+        </button>
+
         <div class="collapse navbar-collapse" id="collapsibleNavbar">
-          <ul class="navbar-nav ms-auto">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
             <li class="nav-item">
-              <a class="nav-link" href="#home">Home</a>
+              <a class="nav-link active" href="#home">Home</a>
             </li>
             <li class="nav-item">
               <a class="nav-link" href="#project">Projects</a>
@@ -40,7 +61,16 @@
               <a class="nav-link" href="#skills">Skills</a>
             </li>
             <li class="nav-item">
+              <a class="nav-link" href="#experience">Experience</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#environment">Server Lab</a>
+            </li>
+            <li class="nav-item">
               <a class="nav-link" href="#contact">Contact</a>
+            </li>
+            <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+              <a class="btn btn-nav-cta" href="mailto:fajarmustaqim@gmail.com">Let's Talk</a>
             </li>
           </ul>
         </div>
@@ -48,132 +78,608 @@
     </nav>
     <!-- Navbar End -->
 
-    <!-- Home Page Section -->
+    <!-- Home / Hero Section -->
     <section class="home" id="home">
       <div class="container">
-        <div class="row d-flex align-items-center">
-          <div class="col-md-5">
-            <div class="home_photo text-center">
-              <img src="assets/images/photo.png" alt="photo">
-              <div class="circle"></div>
+        <div class="row align-items-center g-5">
+          <div class="col-lg-5 order-lg-2">
+            <div class="home_photo_wrapper reveal-item">
+              <div class="photo-glow" aria-hidden="true"></div>
+              <div class="photo-frame">
+                <div class="photo-ring"></div>
+                <div class="photo-shimmer" aria-hidden="true"></div>
+                <img src="assets/images/profile-formal.jpeg" alt="Fajar Mustaqim" class="profile-img">
+              </div>
+              <div class="floating-badge badge-top">
+                <span class="badge-dot"></span>
+                <span>Open to Collaboration</span>
+              </div>
+              <div class="floating-badge badge-bottom">
+                <span class="badge-year">IPK 3.77</span>
+                <span class="badge-sub">S1 Teknik Informatika</span>
+              </div>
             </div>
           </div>
-          <div class="col-md-7">
+
+          <div class="col-lg-7 order-lg-1">
             <div class="home_intro">
-              <h2>Hi, i'm Fajar Mustaqim</h2>
-              <h1>Lulusan Universitas Putra Indonesia YPTK Padang Jurusan Teknik Informatika</h1>
-              <p>Saya berasal dari Sawahlunto yang memiliki ketertarikan terhadap programing sejak tahun 2022 dengan mendalami pembelajaran selama kuliah serta memiliki rasa ingin tahu yang tinggi untuk sesuatu yang baru bagi saya. Jika ada ingin bertanya sesuatu tentang saya, cukup hubungi saya di media sosial saya di bawah.</p>
-              <div class="home_social">
-                <a href="https://www.instagram.com/mtqmfajar_?igsh=MWp0OWc3bDI3b2k5dw=="><img src="assets/icon/instagram.svg" alt="instagram"></a>
-                
-                
-                
-                
-                
-               
+              <div class="eyebrow reveal-item">
+                <span>Information Technology Graduate</span>
+                <span class="eyebrow-sep">•</span>
+                <span>Sawahlunto, Indonesia</span>
+              </div>
+              <h2 class="hero-greeting reveal-item">Hi, I'm <span class="accent-italic">Fajar Mustaqim</span></h2>
+              <h1 class="hero-title reveal-item">
+                Web Developer &amp; <span class="text-gradient">Linux Server Enthusiast</span>
+              </h1>
+              <p class="hero-desc reveal-item">
+                Lulusan S1 Teknik Informatika <strong>Universitas Putra Indonesia YPTK Padang</strong> (IPK <strong>3.77/4.00</strong>). Berpengalaman dalam pengembangan aplikasi web full-stack, manajemen database, analisis data &amp; machine learning, serta praktik langsung administrasi Linux Ubuntu, deployment server, dan virtualisasi Proxmox VE sejak 2022.
+              </p>
+
+              <div class="hero-actions reveal-item">
+                <a href="#project" class="btn btn-primary-lux">
+                  <span>Lihat Karya Saya</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+                <a href="#contact" class="btn btn-outline-lux">Hubungi Saya</a>
+              </div>
+
+              <div class="home_social reveal-item">
+                <span class="social-label">Connect</span>
+                <a href="https://www.instagram.com/mtqmfajar_?igsh=MWp0OWc3bDI3b2k5dw==" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Instagram Fajar Mustaqim">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                  <span>@mtqmfajar_</span>
+                </a>
+                <a href="mailto:fajarmustaqim@gmail.com" class="social-pill" aria-label="Email Fajar Mustaqim">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                  <span>Email</span>
+                </a>
               </div>
             </div>
           </div>
         </div>
+
+        <!-- Highlight Metrics Strip -->
+        <div class="hero-highlights reveal-item">
+          <div class="highlight-card">
+            <span class="highlight-num">3.77 / 4.00</span>
+            <span class="highlight-label">IPK S1 Teknik Informatika</span>
+          </div>
+          <div class="highlight-divider"></div>
+          <div class="highlight-card">
+            <span class="highlight-num">Full-Stack</span>
+            <span class="highlight-label">PHP, Laravel, MySQL &amp; Python</span>
+          </div>
+          <div class="highlight-divider"></div>
+          <div class="highlight-card">
+            <span class="highlight-num">Ubuntu &amp; SSH</span>
+            <span class="highlight-label">Hands-on Server Environment</span>
+          </div>
+          <div class="highlight-divider"></div>
+          <div class="highlight-card">
+            <span class="highlight-num">Since 2022</span>
+            <span class="highlight-label">Coding &amp; Deployment Practice</span>
+          </div>
+        </div>
       </div>
     </section>
-    <!-- End Home Page Section -->
+    <!-- End Home Section -->
 
     <!-- Project Section -->
-    <section class="project" id="project">
+    <section class="project section-pad" id="project">
       <div class="container">
-        <div class="row">
-          <h1>Selected Projects</h1>
-          <div class="line"></div>
-          <div class="expertSystem">
-            <img src="assets/images/laundry.png" alt="expert system">
-            <div class="description1"></div>
-            <p>Laundry Online<br> Dengan system website<br>Menggunakan Bahasa Pemograman<br> Php dan bootstrap.</p>
-            <img class="component3" data-jarallax-element="100 150" src="assets/components/web_programming.svg" alt="web programming">
+        <div class="section-header d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-4">
+          <div>
+            <span class="section-kicker">Selected Works</span>
+            <h2 class="section-title">Featured <span class="accent-italic">Projects</span></h2>
+            <p class="section-subtitle">Proyek nyata berbasis produksi yang saat ini aktif digunakan di lingkungan RSUD Kota Sawahlunto.</p>
           </div>
-          <div class="machineLearning">
-            <img src="assets/images/sekretariat.png" alt="machine learning">
-            <div class="description2"></div>
-            <p>Data Pegawai<br>Berbasis Website<br> Menggunakan<br> Bahasa Pemograman<br>Php and bootstrap.</p>
-            <img class="component4" data-jarallax-element="-100 -150" src="assets/components/web_programming.svg" alt="web programming">
+          <div class="project-filters" role="group" aria-label="Filter projects">
+            <button type="button" class="filter-btn active" data-filter="all">All (2)</button>
+            <button type="button" class="filter-btn" data-filter="web">Portal Web</button>
+            <button type="button" class="filter-btn" data-filter="simrs">Layanan IT &amp; SIMRS</button>
           </div>
-          <div class="expertSystem">
-            <img src="assets/images/python.png" alt="expert system">
-            <div class="description1"></div>
-            <p>Analisis Penyakit<br> Dengan edge detection<br>Menggunakan Bahasa Pemograman<br> python dengan library<br>pandas.</p>
-            <img class="component3" data-jarallax-element="100 150" src="assets/components/web_programming.svg" alt="Data Analys">
+        </div>
+
+        <div class="row g-4 mt-2" id="projectGrid">
+          <!-- Project 1: Website RSUD Kota Sawahlunto -->
+          <div class="col-lg-6 project-item" data-category="web">
+            <article class="project-card" tabindex="0" role="button" aria-label="Lihat detail Website RSUD Kota Sawahlunto" data-title="Website RSUD Kota Sawahlunto" data-category="Portal Web Resmi" data-desc="Pengembangan website dan sistem informasi resmi RSUD Kota Sawahlunto untuk mendukung kebutuhan pelayanan informasi publik, profil instansi, dan integrasi portal layanan rumah sakit." data-tech="PHP, Laravel, MySQL, HTML5, CSS3, JavaScript, Bootstrap" data-focus="Web Development, Database Management, Backend Development, System Development" data-url="https://rsud.sawahluntokota.go.id/" data-image="assets/images/rsud-web.png">
+              <div class="project-thumb">
+                <img src="assets/images/rsud-web.png" alt="Website RSUD Kota Sawahlunto" loading="lazy">
+                <div class="project-overlay">
+                  <button type="button" class="btn-preview">Lihat Detail</button>
+                  <a href="https://rsud.sawahluntokota.go.id/" target="_blank" rel="noopener noreferrer" class="btn-live-overlay" onclick="event.stopPropagation()">Kunjungi Website &nearr;</a>
+                </div>
+                <span class="project-num">01</span>
+                <span class="project-live-badge"><span class="badge-dot"></span>Live Production</span>
+              </div>
+              <div class="project-body">
+                <div class="project-meta d-flex justify-content-between align-items-center">
+                  <span class="project-cat">Portal Web Resmi</span>
+                  <a href="https://rsud.sawahluntokota.go.id/" target="_blank" rel="noopener noreferrer" class="project-live-link" onclick="event.stopPropagation()">rsud.sawahluntokota.go.id &nearr;</a>
+                </div>
+                <h3 class="project-title">Website RSUD Kota Sawahlunto</h3>
+                <p class="project-desc">Pengembangan portal web dan sistem informasi resmi untuk mendukung kebutuhan pelayanan informasi publik serta administrasi di RSUD Kota Sawahlunto.</p>
+                <div class="project-tags">
+                  <span>PHP</span>
+                  <span>Laravel</span>
+                  <span>MySQL</span>
+                  <span>Bootstrap</span>
+                </div>
+              </div>
+            </article>
           </div>
-          <div class="machineLearning">
-            <img src="assets/images/umkn.png" alt="machine learning">
-            <div class="description2"></div>
-            <p>Penjualan Umkm<br>Berbasis Website<br> Menggunakan<br> Html Css<br>dan javascript.</p>
-            <img class="component4" data-jarallax-element="-100 -150" src="assets/components/web_programming.svg" alt="web programming">
+
+          <!-- Project 2: Lapor IT RSUD Sawahlunto -->
+          <div class="col-lg-6 project-item" data-category="simrs">
+            <article class="project-card" tabindex="0" role="button" aria-label="Lihat detail Lapor IT RSUD Sawahlunto" data-title="Lapor IT RSUD Sawahlunto" data-category="Layanan IT &amp; SIMRS" data-desc="Portal terpadu pelaporan layanan IT dan manajemen Kepala Ruangan pada SIMRS RSUD Sawahlunto. Dilengkapi sistem autentikasi pengguna, proteksi Google reCAPTCHA v3, dan alur pelaporan kendala teknis antar ruangan secara cepat." data-tech="PHP, Laravel, MySQL, Authentication, reCAPTCHA v3, Bootstrap" data-focus="Full-Stack Web Development, Authentication &amp; Security, IT Support System" data-url="https://rsud.sawahluntokota.go.id/kepala-ruangan/login" data-image="assets/images/lapor-it-rsud.png">
+              <div class="project-thumb">
+                <img src="assets/images/lapor-it-rsud.png" alt="Lapor IT RSUD Sawahlunto" loading="lazy">
+                <div class="project-overlay">
+                  <button type="button" class="btn-preview">Lihat Detail</button>
+                  <a href="https://rsud.sawahluntokota.go.id/kepala-ruangan/login" target="_blank" rel="noopener noreferrer" class="btn-live-overlay" onclick="event.stopPropagation()">Buka Portal &nearr;</a>
+                </div>
+                <span class="project-num">02</span>
+                <span class="project-live-badge"><span class="badge-dot"></span>Live Production</span>
+              </div>
+              <div class="project-body">
+                <div class="project-meta d-flex justify-content-between align-items-center">
+                  <span class="project-cat">Layanan IT &amp; SIMRS</span>
+                  <a href="https://rsud.sawahluntokota.go.id/kepala-ruangan/login" target="_blank" rel="noopener noreferrer" class="project-live-link" onclick="event.stopPropagation()">kepala-ruangan/login &nearr;</a>
+                </div>
+                <h3 class="project-title">Lapor IT RSUD Sawahlunto</h3>
+                <p class="project-desc">Portal pelaporan layanan IT &amp; SIMRS Kepala Ruangan RSUD Sawahlunto dengan autentikasi terproteksi untuk pelaporan kendala teknis rumah sakit.</p>
+                <div class="project-tags">
+                  <span>Laravel</span>
+                  <span>MySQL</span>
+                  <span>Auth &amp; Session</span>
+                  <span>reCAPTCHA v3</span>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </div>
     </section>
     <!-- End Project Section -->
 
-    <!-- Tools and Skills section -->
-    <section class="skills" id="skills">
+    <!-- Interactive Skills & Technical Expertise Section -->
+    <section class="skills section-pad" id="skills">
       <div class="container">
-        <div class="row">
-          <h1>Tools & Skills</h1>
-          <div class="line"></div>
-          <div class="programming text-center">
-            <img src="assets/icon/html.svg" alt="html">
-            <img src="assets/icon/css.svg" alt="css">
-            <img src="assets/icon/javascript.svg" alt="javascript">
-            <img src="assets/icon/python.svg" alt="python">
-            <img src="assets/icon/php.svg" alt="php">
-            <img src="assets/icon/bootstrap.svg" alt="bootstrap">
-            
-            <img class="mysql" src="assets/icon/mysql.svg" alt="mysql">
-            
-          </div>
-          <div class="design text-center">
-            <img class="figma" src="assets/icon/figma.svg" alt="figma">
-            
-          </div>
+        <div class="section-header text-center mx-auto" style="max-width: 720px;">
+          <span class="section-kicker">Skills &amp; Technical Expertise</span>
+          <h2 class="section-title">Kompetensi <span class="accent-italic">Teknis</span> &amp; Penerapan</h2>
+          <p class="section-subtitle mx-auto">Klik setiap kategori untuk melihat detail teknologi, penerapan nyata, tools yang digunakan, serta proyek terkait.</p>
         </div>
-      </div>
-    </section>
-    <!-- End Tools and Skills section -->
 
-    <!-- Get In Touch Section -->
-    <section class="contact" id="contact">
-      <div class="container">
-        <div class="row">
-          <h1>Get in touch</h1>
-          <div class="line"></div>
-          <p class="desc">For <span>hiring</span>, <span>business</span>, or <span>collaboration</span> please contact me via email <span>fajarmustaqim@gmail.com</span>  <span><a href=""></a></span></p>
-          <div class="contact_social">
-            <a href="https://www.instagram.com/mtqmfajar_?igsh=MWp0OWc3bDI3b2k5dw=="><img src="assets/icon/instagram.svg" alt="instagram"></a>
-            
-            
+        <div class="skills-interactive-layout mt-5">
+          <!-- 9 Interactive Category Cards -->
+          <div class="skill-cat-grid" id="skillCategoryGrid" role="tablist" aria-label="Kategori Keahlian Teknis">
+            <button type="button" class="skill-cat-card active" data-skill-cat="programming" role="tab" aria-selected="true">
+              <div class="cat-top">
+                <span class="cat-badge">01</span>
+                <div class="cat-mini-logos">
+                  <img src="assets/icon/python.svg" alt="Python">
+                  <img src="assets/icon/php.svg" alt="PHP">
+                </div>
+              </div>
+              <h4>Programming</h4>
+              <p>Python, PHP, Java, C#</p>
+            </button>
+            <button type="button" class="skill-cat-card" data-skill-cat="web" role="tab" aria-selected="false">
+              <div class="cat-top">
+                <span class="cat-badge">02</span>
+                <div class="cat-mini-logos">
+                  <img src="assets/icon/html.svg" alt="HTML5">
+                  <img src="assets/icon/css.svg" alt="CSS3">
+                  <img src="assets/icon/javascript.svg" alt="JavaScript">
+                  <img src="assets/icon/bootstrap.svg" alt="Bootstrap">
+                </div>
+              </div>
+              <h4>Web Development</h4>
+              <p>HTML5, CSS3, JS, Bootstrap, Laravel</p>
+            </button>
+            <button type="button" class="skill-cat-card" data-skill-cat="database" role="tab" aria-selected="false">
+              <div class="cat-top">
+                <span class="cat-badge">03</span>
+                <div class="cat-mini-logos">
+                  <img src="assets/icon/mysql.svg" alt="MySQL">
+                </div>
+              </div>
+              <h4>Database</h4>
+              <p>MySQL, Schema &amp; Relations</p>
+            </button>
+            <button type="button" class="skill-cat-card" data-skill-cat="linux" role="tab" aria-selected="false">
+              <div class="cat-top">
+                <span class="cat-badge">04</span>
+                <div class="cat-mini-logos">
+                  <span class="logo-pill-svg" title="Ubuntu Linux"><svg viewBox="0 0 24 24" width="18" height="18" fill="#E95420"><circle cx="12" cy="12" r="10" fill="none" stroke="#E95420" stroke-width="2"/><circle cx="12" cy="4.5" r="2"/><circle cx="5.5" cy="16" r="2"/><circle cx="18.5" cy="16" r="2"/></svg></span>
+                  <span class="logo-pill-text">SSH</span>
+                </div>
+              </div>
+              <h4>Linux &amp; System Admin</h4>
+              <p>Ubuntu Native, CLI, SSH</p>
+            </button>
+            <button type="button" class="skill-cat-card" data-skill-cat="deployment" role="tab" aria-selected="false">
+              <div class="cat-top">
+                <span class="cat-badge">05</span>
+                <div class="cat-mini-logos">
+                  <span class="logo-pill-text">Apache</span>
+                  <span class="logo-pill-text">Nginx</span>
+                </div>
+              </div>
+              <h4>Server Deployment</h4>
+              <p>Local/Public, Apache &amp; Nginx</p>
+            </button>
+            <button type="button" class="skill-cat-card" data-skill-cat="virtualization" role="tab" aria-selected="false">
+              <div class="cat-top">
+                <span class="cat-badge">06</span>
+                <div class="cat-mini-logos">
+                  <span class="logo-pill-text">Proxmox</span>
+                  <span class="logo-pill-text">VM</span>
+                </div>
+              </div>
+              <h4>Virtualization</h4>
+              <p>Proxmox VE, VM &amp; LXC</p>
+            </button>
+            <button type="button" class="skill-cat-card" data-skill-cat="data" role="tab" aria-selected="false">
+              <div class="cat-top">
+                <span class="cat-badge">07</span>
+                <div class="cat-mini-logos">
+                  <img src="assets/icon/python.svg" alt="Python">
+                  <span class="logo-pill-text">ML</span>
+                </div>
+              </div>
+              <h4>Data &amp; Machine Learning</h4>
+              <p>K-Means, Linear Regression</p>
+            </button>
+            <button type="button" class="skill-cat-card" data-skill-cat="itsupport" role="tab" aria-selected="false">
+              <div class="cat-top">
+                <span class="cat-badge">08</span>
+                <div class="cat-mini-logos">
+                  <span class="logo-pill-text">OS</span>
+                  <span class="logo-pill-text">Net</span>
+                </div>
+              </div>
+              <h4>IT Support</h4>
+              <p>OS, Hardware &amp; Network</p>
+            </button>
+            <button type="button" class="skill-cat-card" data-skill-cat="softskills" role="tab" aria-selected="false">
+              <div class="cat-top">
+                <span class="cat-badge">09</span>
+                <div class="cat-mini-logos">
+                  <span class="logo-pill-text">Team</span>
+                  <span class="logo-pill-text">Logic</span>
+                </div>
+              </div>
+              <h4>Soft Skills</h4>
+              <p>Analytical &amp; Collaboration</p>
+            </button>
           </div>
-          <div class="copyright">
-            <p> Fajar Mustaqim &#169; 2025</p>
+
+          <!-- Dynamic Detail Panel -->
+          <div class="skill-detail-panel" id="skillDetailPanel" role="tabpanel">
+            <div class="skill-detail-header">
+              <div>
+                <span class="detail-kicker" id="detailKicker">01 • Programming &amp; Software Development</span>
+                <h3 class="detail-title" id="detailTitle">Programming</h3>
+              </div>
+              <span class="detail-level-pill" id="detailBadge">Hands-on Experience</span>
+            </div>
+
+            <p class="detail-desc" id="detailDesc"></p>
+
+            <div class="row g-4 mt-1">
+              <div class="col-md-6">
+                <div class="detail-box">
+                  <h5>Teknologi &amp; Kemampuan</h5>
+                  <ul class="detail-list" id="detailTechList"></ul>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="detail-box">
+                  <h5>Penerapan Praktis</h5>
+                  <ul class="detail-list" id="detailAppList"></ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-footer mt-4">
+              <div class="detail-meta-group">
+                <span class="meta-label">Tools &amp; Stack:</span>
+                <div class="detail-tags" id="detailTools"></div>
+              </div>
+              <div class="detail-meta-group">
+                <span class="meta-label">Proyek Terkait:</span>
+                <div class="detail-projects" id="detailProjects"></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
-    <!-- End Get In Touch Section -->
+    <!-- End Skills Section -->
+
+    <!-- Hands-on Experience & Technical Environment -->
+    <section class="experience section-pad" id="experience">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Practical Knowledge</span>
+          <h2 class="section-title">Hands-on Experience &amp; <span class="accent-italic">Technical Environment</span></h2>
+          <p class="section-subtitle">Pengalaman praktik langsung membangun, mengelola, dan menguji aplikasi pada lingkungan Linux, SSH, virtualisasi, serta deployment lokal maupun publik.</p>
+        </div>
+
+        <div class="row g-4 mt-2">
+          <!-- 1. Personal Ubuntu Server Environment -->
+          <div class="col-lg-6">
+            <div class="exp-card h-100">
+              <div class="exp-head">
+                <span class="exp-num">01</span>
+                <div>
+                  <h3>Personal Ubuntu Server Environment</h3>
+                  <span class="exp-sub">Native Linux Ubuntu Laptop (Non-VM)</span>
+                </div>
+              </div>
+              <p class="exp-desc">Memiliki satu laptop khusus yang diinstal sistem operasi <strong>Linux Ubuntu secara penuh (native installation)</strong> sebagai perangkat praktik pengembangan, server lokal, dan pengujian aplikasi.</p>
+              <div class="ubuntu-terminal-preview" aria-label="Ilustrasi terminal Ubuntu">
+                <div class="term-bar">
+                  <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                  <span class="term-title">fajar@ubuntu-lab:~</span>
+                </div>
+                <pre class="term-body"><code>$ lsb_release -ds   # Ubuntu LTS Native
+$ systemctl status apache2 mysql
+$ php artisan serve --host=0.0.0.0</code></pre>
+              </div>
+              <ul class="exp-list">
+                <li>Linux-based development &amp; local web server environment</li>
+                <li>Application &amp; database testing environment</li>
+                <li>Server administration &amp; deployment learning practice</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 2. Remote Server Administration -->
+          <div class="col-lg-6">
+            <div class="exp-card h-100">
+              <div class="exp-head">
+                <span class="exp-num">02</span>
+                <div>
+                  <h3>Remote Server Administration</h3>
+                  <span class="exp-sub">SSH &amp; Command-Line Management</span>
+                </div>
+              </div>
+              <p class="exp-desc">Praktik mengakses dan mengelola server jarak jauh melalui <strong>SSH (Secure Shell)</strong> menggunakan terminal untuk menjalankan perintah administrasi dan pemeliharaan layanan.</p>
+              <ul class="exp-list">
+                <li>Remote server access &amp; command-line administration</li>
+                <li>Remote file transfer &amp; directory permission management</li>
+                <li>Service &amp; process monitoring (htop, systemctl)</li>
+                <li>Basic SSH configuration &amp; connection troubleshooting</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 3. Proxmox Virtualization Environment -->
+          <div class="col-lg-6">
+            <div class="exp-card h-100">
+              <div class="exp-head">
+                <span class="exp-num">03</span>
+                <div>
+                  <h3>Proxmox Virtualization Environment</h3>
+                  <span class="exp-sub">Virtualization Technology Practice</span>
+                </div>
+              </div>
+              <p class="exp-desc">Mempelajari konsep virtualisasi server menggunakan <strong>Proxmox VE</strong> melalui web interface untuk memahami pengelolaan mesin virtual dan lingkungan pengujian terisolasi.</p>
+              <ul class="exp-list">
+                <li>Pengenalan Virtual Machine (VM) &amp; Container (LXC)</li>
+                <li>Pengelolaan resource virtual (CPU, RAM, Storage)</li>
+                <li>Konsep dasar virtual networking &amp; bridge</li>
+                <li>Pengujian lingkungan server terisolasi untuk pembelajaran</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 4. Local & Public Application Deployment -->
+          <div class="col-lg-6">
+            <div class="exp-card h-100">
+              <div class="exp-head">
+                <span class="exp-num">04</span>
+                <div>
+                  <h3>Local &amp; Public Application Deployment</h3>
+                  <span class="exp-sub">Server Deployment Practice</span>
+                </div>
+              </div>
+              <p class="exp-desc">Memahami dan mempraktikkan alur menjalankan aplikasi web dari lingkungan pengembangan lokal hingga dapat diakses pada jaringan lokal (LAN) maupun server publik.</p>
+              <div class="row g-3 mt-1">
+                <div class="col-sm-6">
+                  <div class="env-mini-box">
+                    <h6>Local Environment</h6>
+                    <ul>
+                      <li>Menjalankan aplikasi di localhost &amp; LAN</li>
+                      <li>Integrasi MySQL database lokal</li>
+                      <li>Pengujian fitur sebelum publikasi</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="env-mini-box">
+                    <h6>Public Environment</h6>
+                    <ul>
+                      <li>Memahami publikasi web ke internet</li>
+                      <li>Konfigurasi lingkungan &amp; akses jaringan</li>
+                      <li>Pengujian aplikasi pasca deployment</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deployment Flow Diagram -->
+        <div class="flow-diagram mt-4">
+          <div class="flow-step"><span>01</span>Development</div>
+          <div class="flow-arrow" aria-hidden="true">&rarr;</div>
+          <div class="flow-step"><span>02</span>Source Code</div>
+          <div class="flow-arrow" aria-hidden="true">&rarr;</div>
+          <div class="flow-step"><span>03</span>Server Configuration</div>
+          <div class="flow-arrow" aria-hidden="true">&rarr;</div>
+          <div class="flow-step"><span>04</span>Deployment</div>
+          <div class="flow-arrow" aria-hidden="true">&rarr;</div>
+          <div class="flow-step highlight"><span>05</span>Local / Public Access</div>
+        </div>
+      </div>
+    </section>
+    <!-- End Experience Section -->
+
+    <!-- Special Section: My Technical Environment -->
+    <section class="environment section-pad" id="environment">
+      <div class="container">
+        <div class="env-showcase-card">
+          <div class="section-header text-center mx-auto" style="max-width: 760px;">
+            <span class="section-kicker">My Technical Environment</span>
+            <h2 class="section-title">Beyond Coding – Building &amp; Managing <span class="accent-italic">My Own Server Environment</span></h2>
+            <p class="section-subtitle mx-auto">Exploring Linux, Server Administration, Virtualization, and Web Deployment through hands-on practice.</p>
+          </div>
+
+          <p class="env-lead text-center mx-auto mt-3">
+            Saya memiliki lingkungan praktik berbasis <strong>Ubuntu</strong> pada perangkat laptop khusus untuk menjalankan website dan proyek secara mandiri, sekaligus mempelajari administrasi server jarak jauh menggunakan <strong>SSH</strong> serta konsep virtualisasi dengan <strong>Proxmox VE</strong> sebagai teknologi infrastruktur yang dipelajari secara terpisah.
+          </p>
+
+          <!-- Clean Architecture Illustration -->
+          <div class="arch-grid mt-5">
+            <div class="arch-node">
+              <div class="arch-icon">OS</div>
+              <h5>Laptop Ubuntu</h5>
+              <span>Native Linux Ubuntu untuk server lokal &amp; dev</span>
+            </div>
+            <div class="arch-node">
+              <div class="arch-icon">SSH</div>
+              <h5>Remote Access</h5>
+              <span>Administrasi terminal &amp; transfer file jarak jauh</span>
+            </div>
+            <div class="arch-node">
+              <div class="arch-icon">WEB</div>
+              <h5>Web Server</h5>
+              <span>Apache / Nginx untuk hosting aplikasi PHP &amp; Laravel</span>
+            </div>
+            <div class="arch-node">
+              <div class="arch-icon">DB</div>
+              <h5>MySQL Database</h5>
+              <span>Penyimpanan data relasional &amp; backup</span>
+            </div>
+            <div class="arch-node">
+              <div class="arch-icon">APP</div>
+              <h5>Web Applications</h5>
+              <span>Hasil deployment sistem &amp; website proyek</span>
+            </div>
+            <div class="arch-node arch-node-alt">
+              <div class="arch-icon">VM</div>
+              <h5>Proxmox VE (Lab)</h5>
+              <span>Lingkungan belajar virtualisasi VM &amp; LXC terpisah</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- End Special Section -->
+
+    <!-- Contact Section -->
+    <section class="contact section-pad" id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+              <span class="section-kicker">Get In Touch</span>
+              <h2 class="section-title mb-3">Mari Berkolaborasi &amp; <span class="accent-italic">Terhubung</span></h2>
+              <p class="contact-desc">
+                Terbuka untuk peluang <strong>hiring</strong>, <strong>proyek bisnis</strong>, maupun <strong>kolaborasi</strong> pengembangan website dan analisis data. Jangan ragu untuk menghubungi saya melalui email atau media sosial.
+              </p>
+
+              <div class="contact-actions">
+                <a href="mailto:fajarmustaqim@gmail.com" class="btn btn-primary-lux">
+                  <span>Kirim Email</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                </a>
+                <button type="button" class="btn btn-outline-lux" id="copyEmailBtn" data-email="fajarmustaqim@gmail.com">
+                  <span id="copyEmailText">Salin Email</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="contact-info-box">
+                <div class="info-row">
+                  <span class="info-label">Email</span>
+                  <a href="mailto:fajarmustaqim@gmail.com" class="info-value">fajarmustaqim@gmail.com</a>
+                </div>
+                <div class="info-row">
+                  <span class="info-label">Domisili</span>
+                  <span class="info-value">Sawahlunto, Sumatera Barat</span>
+                </div>
+                <div class="info-row">
+                  <span class="info-label">Instagram</span>
+                  <a href="https://www.instagram.com/mtqmfajar_?igsh=MWp0OWc3bDI3b2k5dw==" target="_blank" rel="noopener noreferrer" class="info-value">@mtqmfajar_</a>
+                </div>
+                <div class="info-row">
+                  <span class="info-label">Status</span>
+                  <span class="info-value text-success-dot"><span class="badge-dot"></span>Open to Hiring &amp; Projects</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="footer-bar">
+          <div class="footer-brand">
+            <img src="assets/icon/fm-logo.svg" alt="FM Logo" width="28" height="28" class="footer-logo">
+            <p class="mb-0">&copy; 2026 Fajar Mustaqim. Crafted with care.</p>
+          </div>
+          <a href="#home" class="back-to-top">Back to top &uarr;</a>
+        </footer>
+      </div>
+    </section>
+    <!-- End Contact Section -->
+
+    <!-- Project Preview Modal -->
+    <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content lux-modal">
+          <div class="modal-header border-0 pb-0">
+            <div>
+              <span class="modal-cat" id="modalCategory">Category</span>
+              <h5 class="modal-title" id="projectModalLabel">Project Title</h5>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="modal-img-wrap">
+              <img src="" alt="" id="modalImage" class="img-fluid">
+            </div>
+            <p class="modal-desc mt-4" id="modalDesc"></p>
+            <div class="modal-meta-section d-none" id="modalFocusSection">
+              <span class="modal-section-label">Fokus &amp; Peran</span>
+              <div class="modal-focus-wrap" id="modalFocus"></div>
+            </div>
+            <div class="modal-meta-section mt-3">
+              <span class="modal-section-label">Tech Stack</span>
+              <div class="modal-tech-wrap" id="modalTech"></div>
+            </div>
+            <div class="mt-4 d-none" id="modalLiveWrap">
+              <a href="#" target="_blank" rel="noopener noreferrer" id="modalLiveLink" class="btn btn-primary-lux">
+                <span>Kunjungi Website Live</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- Scripts -->
-    <!-- gsap -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.5.1/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.5.1/ScrollTrigger.min.js"></script>
-    <!-- jQuery library -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    <!-- Popper JS -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
-    <!-- Latest compiled JavaScript -->
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="js/script.js"></script>
-    <script src="js/jarallax.js"></script>
-    <script src="js/jarallax-element.js"></script>
-    <!-- End Scripts -->
-
   </body>
 </html>
