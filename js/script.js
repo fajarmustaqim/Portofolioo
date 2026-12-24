@@ -92,6 +92,17 @@ document.addEventListener('DOMContentLoaded', () => {
           clearProps: 'transform,opacity',
         },
         '-=0.45'
+      )
+      .from(
+        '.hrd-value-item',
+        {
+          y: 22,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.1,
+          clearProps: 'transform,opacity',
+        },
+        '-=0.4'
       );
 
     // Scroll-triggered luxury stagger reveals
@@ -173,8 +184,22 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // 3. Subtle 3D Luxury Tilt on Project Cards (Desktop)
+  // 3. Subtle 3D Luxury Tilt on Project Cards & Hero Photo (Desktop)
   if (window.matchMedia('(pointer: fine)').matches) {
+    const heroPhotoWrap = document.getElementById('heroPhotoWrapper');
+    const heroPhotoFrame = document.getElementById('heroPhotoFrame');
+    if (heroPhotoWrap && heroPhotoFrame) {
+      heroPhotoWrap.addEventListener('mousemove', (e) => {
+        const rect = heroPhotoWrap.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        heroPhotoFrame.style.transform = `perspective(1000px) rotateX(${(-y * 9).toFixed(2)}deg) rotateY(${(x * 9).toFixed(2)}deg) translateY(-4px) scale(1.015)`;
+      });
+      heroPhotoWrap.addEventListener('mouseleave', () => {
+        heroPhotoFrame.style.transform = '';
+      });
+    }
+
     document.querySelectorAll('.project-card').forEach((card) => {
       card.addEventListener('mousemove', (e) => {
         const rect = card.getBoundingClientRect();
@@ -340,21 +365,22 @@ document.addEventListener('DOMContentLoaded', () => {
       projects: ['Prediksi Biaya Perjalanan Dinas'],
     },
     itsupport: {
-      kicker: '08 • IT Support & System Administration',
-      title: 'IT Support',
-      badge: 'Practical Knowledge',
-      desc: 'Kemampuan pendukung operasional TI mencakup instalasi perangkat lunak, troubleshooting sistem operasi, perangkat keras dasar, database, serta jaringan.',
+      kicker: '08 • Additional Skill — IT Support, Hardware & Network',
+      title: 'IT Support (Keahlian Tambahan)',
+      badge: 'Supporting Capability',
+      desc: 'Keahlian tambahan di luar fokus utama Web & Server Development, mencakup instalasi ulang sistem operasi Windows, diagnosa & perbaikan hardware PC, pengelolaan jaringan lokal (LAN/Wi-Fi), serta dukungan teknis pengguna.',
       techs: [
-        'OS & Software — Instalasi, konfigurasi & troubleshooting sistem operasi',
-        'Hardware & Network — Troubleshooting hardware dasar & fundamental jaringan',
-        'Maintenance & Docs — Pemeliharaan sistem, analisis masalah & dokumentasi teknis',
+        'OS Deployment — Instalasi ulang Windows, konfigurasi driver, optimasi & software operasional',
+        'PC Hardware Maintenance — Perakitan, upgrade komponen (RAM/SSD), diagnosa & perbaikan PC/laptop',
+        'Network Management — Konfigurasi LAN, IP addressing, crimping UTP, router/switch & printer sharing',
       ],
       apps: [
-        'Menangani kendala koneksi database, layanan web & konfigurasi perangkat',
-        'Menyusun dokumentasi teknis untuk sistem yang dikembangkan',
+        'Menangani troubleshooting harian perangkat komputer, sistem operasi, dan konektivitas jaringan',
+        'Melakukan backup & migrasi data aman sebelum proses instalasi ulang atau perbaikan perangkat',
+        'Mendukung operasional teknis instansi secara cepat, responsif, dan terdokumentasi',
       ],
-      tools: ['Ubuntu', 'Windows', 'XAMPP', 'MySQL', 'Network Tools'],
-      projects: ['Personal Ubuntu Server Environment', 'Sistem Informasi RSUD Kota Sawahlunto'],
+      tools: ['Windows OS', 'Ubuntu Linux', 'PC Hardware', 'LAN / TCP-IP', 'Crimping & Cabling', 'Remote Support'],
+      projects: ['Pengalaman Kerja RSUD Kota Sawahlunto', 'Personal Ubuntu Server Environment'],
     },
     softskills: {
       kicker: '09 • Professional & Soft Skills',

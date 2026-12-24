@@ -83,16 +83,28 @@
       <div class="container">
         <div class="row align-items-center g-5">
           <div class="col-lg-5 order-lg-2">
-            <div class="home_photo_wrapper reveal-item">
+            <div class="home_photo_wrapper reveal-item" id="heroPhotoWrapper">
               <div class="photo-glow" aria-hidden="true"></div>
-              <div class="photo-frame">
+              <div class="photo-orbit-ring" aria-hidden="true"></div>
+              <div class="photo-frame" id="heroPhotoFrame">
                 <div class="photo-ring"></div>
                 <div class="photo-shimmer" aria-hidden="true"></div>
                 <img src="assets/images/profile-formal.jpeg" alt="Fajar Mustaqim" class="profile-img">
+                <div class="photo-caption-glass">
+                  <span class="caption-name">Fajar Mustaqim, S.Kom</span>
+                  <span class="caption-role">Full-Stack Web &amp; Linux Server</span>
+                </div>
               </div>
               <div class="floating-badge badge-top">
                 <span class="badge-dot"></span>
                 <span>Open to Collaboration</span>
+              </div>
+              <div class="floating-badge badge-mid" aria-hidden="true">
+                <span class="badge-icon-chip">&lt;/&gt;</span>
+                <div>
+                  <span class="badge-mini-title">Live RSUD Apps</span>
+                  <span class="badge-mini-sub">Production Proven</span>
+                </div>
               </div>
               <div class="floating-badge badge-bottom">
                 <span class="badge-year">IPK 3.77</span>
@@ -113,8 +125,14 @@
                 Web Developer &amp; <span class="text-gradient">Linux Server Enthusiast</span>
               </h1>
               <p class="hero-desc reveal-item">
-                Lulusan S1 Teknik Informatika <strong>Universitas Putra Indonesia YPTK Padang</strong> (IPK <strong>3.77/4.00</strong>). Berpengalaman dalam pengembangan aplikasi web full-stack, manajemen database, analisis data &amp; machine learning, serta praktik langsung administrasi Linux Ubuntu, deployment server, dan virtualisasi Proxmox VE sejak 2022.
+                Lulusan S1 Teknik Informatika <strong>Universitas Putra Indonesia YPTK Padang</strong> (IPK <strong>3.77/4.00</strong>). Fokus utama pada pengembangan aplikasi web full-stack, manajemen database, analisis data &amp; administrasi server <strong>Linux Ubuntu</strong> (berpengalaman kerja langsung di <strong>RSUD Kota Sawahlunto</strong>), serta memiliki keahlian tambahan di bidang <strong>IT Support</strong>, jaringan, instalasi OS Windows, dan hardware PC.
               </p>
+
+              <div class="hero-strengths reveal-item" aria-label="Keunggulan Utama">
+                <span class="strength-pill"><span class="strength-dot"></span>Full-Stack Web &amp; Linux Server</span>
+                <span class="strength-pill"><span class="strength-dot"></span>Pengalaman Kerja RSUD Sawahlunto</span>
+                <span class="strength-pill"><span class="strength-dot"></span>+ Nilai Tambah: IT Support &amp; Jaringan</span>
+              </div>
 
               <div class="hero-actions reveal-item">
                 <a href="#project" class="btn btn-primary-lux">
@@ -147,18 +165,43 @@
           </div>
           <div class="highlight-divider"></div>
           <div class="highlight-card">
-            <span class="highlight-num">Full-Stack</span>
-            <span class="highlight-label">PHP, Laravel, MySQL &amp; Python</span>
+            <span class="highlight-num">2 Live Apps</span>
+            <span class="highlight-label">Produksi di RSUD Sawahlunto</span>
           </div>
           <div class="highlight-divider"></div>
           <div class="highlight-card">
-            <span class="highlight-num">Ubuntu &amp; SSH</span>
-            <span class="highlight-label">Hands-on Server Environment</span>
+            <span class="highlight-num">Full-Stack + Linux</span>
+            <span class="highlight-label">Laravel, MySQL, Ubuntu &amp; SSH</span>
           </div>
           <div class="highlight-divider"></div>
           <div class="highlight-card">
             <span class="highlight-num">Since 2022</span>
-            <span class="highlight-label">Coding &amp; Deployment Practice</span>
+            <span class="highlight-label">Coding &amp; Server Practice</span>
+          </div>
+        </div>
+
+        <!-- HRD Quick Value Strip -->
+        <div class="hrd-value-strip reveal-item">
+          <div class="hrd-value-item">
+            <span class="hrd-value-num">01</span>
+            <div>
+              <h5>Real Work Experience</h5>
+              <p>Hasil pengalaman kerja langsung di RSUD Kota Sawahlunto — sistem aktif melayani publik &amp; operasional rumah sakit.</p>
+            </div>
+          </div>
+          <div class="hrd-value-item">
+            <span class="hrd-value-num">02</span>
+            <div>
+              <h5>End-to-End Web &amp; Server</h5>
+              <p>Fokus utama pada Laravel, MySQL &amp; server Linux Ubuntu, didukung keahlian tambahan IT Support (jaringan, OS Windows &amp; hardware PC).</p>
+            </div>
+          </div>
+          <div class="hrd-value-item">
+            <span class="hrd-value-num">03</span>
+            <div>
+              <h5>Fast Learner &amp; Analitis</h5>
+              <p>Lulusan IPK 3.77 dengan dasar kuat algoritma, machine learning (Python), dan manajemen sistem terstruktur.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -170,9 +213,9 @@
       <div class="container">
         <div class="section-header d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-4">
           <div>
-            <span class="section-kicker">Selected Works</span>
+            <span class="section-kicker">Work Experience &amp; Production Systems</span>
             <h2 class="section-title">Featured <span class="accent-italic">Projects</span></h2>
-            <p class="section-subtitle">Proyek nyata berbasis produksi yang saat ini aktif digunakan di lingkungan RSUD Kota Sawahlunto.</p>
+            <p class="section-subtitle">Hasil kerja dan pengalaman langsung dalam membangun serta mengelola sistem produksi yang aktif digunakan di RSUD Kota Sawahlunto.</p>
           </div>
           <div class="project-filters" role="group" aria-label="Filter projects">
             <button type="button" class="filter-btn active" data-filter="all">All (2)</button>
@@ -342,8 +385,8 @@
                   <span class="logo-pill-text">Net</span>
                 </div>
               </div>
-              <h4>IT Support</h4>
-              <p>OS, Hardware &amp; Network</p>
+              <h4>IT Support (Additional)</h4>
+              <p>Hardware PC, OS Windows &amp; Jaringan</p>
             </button>
             <button type="button" class="skill-cat-card" data-skill-cat="softskills" role="tab" aria-selected="false">
               <div class="cat-top">
@@ -514,7 +557,45 @@ $ php artisan serve --host=0.0.0.0</code></pre>
               </div>
             </div>
           </div>
-        </div>
+          <!-- 5. IT Support, OS & PC Hardware Operations -->
+          <div class="col-lg-6">
+            <div class="exp-card h-100">
+              <div class="exp-head">
+                <span class="exp-num">05</span>
+                <div>
+                  <h3>IT Support &amp; Hardware Maintenance</h3>
+                  <span class="exp-sub">Additional Skill &bull; OS Windows &amp; PC Hardware</span>
+                </div>
+              </div>
+              <p class="exp-desc">Menangani dukungan teknis operasional TI secara menyeluruh mulai dari instalasi sistem operasi, perakitan &amp; perbaikan perangkat keras komputer, hingga pemeliharaan perangkat kerja.</p>
+              <ul class="exp-list">
+                <li>Instalasi ulang &amp; konfigurasi Windows OS, driver, serta software kerja</li>
+                <li>Diagnosa, perbaikan, upgrade &amp; perakitan komponen hardware PC/laptop</li>
+                <li>Preventive maintenance, backup data pengguna &amp; penanganan kendala harian</li>
+                <li>Dukungan teknis langsung (helpdesk &amp; on-site support) bagi pengguna instansi</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 6. Network Management & Connectivity Troubleshooting -->
+          <div class="col-lg-6">
+            <div class="exp-card h-100">
+              <div class="exp-head">
+                <span class="exp-num">06</span>
+                <div>
+                  <h3>Network Management &amp; Troubleshooting</h3>
+                  <span class="exp-sub">Additional Skill &bull; LAN, Wi-Fi &amp; Connectivity</span>
+                </div>
+              </div>
+              <p class="exp-desc">Pengelolaan konektivitas jaringan lokal dan perangkat jaringan guna memastikan akses sistem informasi, internet, serta layanan operasional berjalan stabil.</p>
+              <ul class="exp-list">
+                <li>Konfigurasi jaringan lokal (LAN), IP addressing &amp; akses perangkat kantor</li>
+                <li>Crimping kabel jaringan (UTP/RJ45), penataan switch &amp; access point</li>
+                <li>Troubleshooting gangguan koneksi internet, printer sharing &amp; akses server lokal</li>
+                <li>Monitoring stabilitas jaringan &amp; koordinasi teknis layanan TI instansi</li>
+              </ul>
+            </div>
+          </div>        </div>
 
         <!-- Deployment Flow Diagram -->
         <div class="flow-diagram mt-4">
