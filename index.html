@@ -20,6 +20,16 @@
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css">
+    <script>
+      (function () {
+        var saved = localStorage.getItem('fm_theme');
+        if (saved === 'light' || saved === 'dusk' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
   </head>
   <body>
     <!-- Soft Ambient Background Shapes -->
@@ -70,6 +80,19 @@
               <a class="nav-link" href="#contact">Contact</a>
             </li>
             <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+              <div class="theme-switcher" role="group" aria-label="Pilih tema tampilan">
+                <button type="button" class="theme-btn active" data-theme-value="light" aria-pressed="true" aria-label="Tampilan Terang" title="Tampilan Terang">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+                </button>
+                <button type="button" class="theme-btn" data-theme-value="dusk" aria-pressed="false" aria-label="Tampilan Senja" title="Tampilan Senja">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10V2"></path><path d="m4.93 10.93 1.41 1.41"></path><path d="M2 18h2"></path><path d="M20 18h2"></path><path d="m19.07 10.93-1.41 1.41"></path><path d="M22 22H2"></path><path d="m16 6-4 4-4-4"></path><path d="M16 18a4 4 0 0 0-8 0"></path></svg>
+                </button>
+                <button type="button" class="theme-btn" data-theme-value="dark" aria-pressed="false" aria-label="Tampilan Gelap" title="Tampilan Gelap">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+                </button>
+              </div>
+            </li>
+            <li class="nav-item ms-lg-2 mt-3 mt-lg-0">
               <a class="btn btn-nav-cta" href="mailto:fajarmustaqim@gmail.com">Let's Talk</a>
             </li>
           </ul>
@@ -87,28 +110,41 @@
               <div class="photo-glow" aria-hidden="true"></div>
               <div class="photo-orbit-ring" aria-hidden="true"></div>
               <div class="photo-frame" id="heroPhotoFrame">
-                <div class="photo-ring"></div>
+                <div class="photo-ring" aria-hidden="true"></div>
                 <div class="photo-shimmer" aria-hidden="true"></div>
-                <img src="assets/images/profile-formal.jpeg" alt="Fajar Mustaqim" class="profile-img">
+                <img src="assets/images/profile-formal.jpeg" alt="Fajar Mustaqim, S.Kom" class="profile-img">
                 <div class="photo-caption-glass">
-                  <span class="caption-name">Fajar Mustaqim, S.Kom</span>
-                  <span class="caption-role">Full-Stack Web &amp; Linux Server</span>
+                  <div>
+                    <span class="caption-name">Fajar Mustaqim, S.Kom</span>
+                    <span class="caption-role">Full-Stack Web &bull; Linux Server</span>
+                  </div>
+                  <span class="caption-status"><span class="badge-dot"></span>Available</span>
                 </div>
               </div>
-              <div class="floating-badge badge-top">
+              <div class="floating-badge badge-top" data-depth="18">
                 <span class="badge-dot"></span>
-                <span>Open to Collaboration</span>
+                <div>
+                  <span class="badge-mini-title">Open to Full-Time</span>
+                  <span class="badge-mini-sub">Web Dev &bull; IT Support</span>
+                </div>
               </div>
-              <div class="floating-badge badge-mid" aria-hidden="true">
+              <div class="floating-badge badge-right" data-depth="24">
                 <span class="badge-icon-chip">&lt;/&gt;</span>
                 <div>
-                  <span class="badge-mini-title">Live RSUD Apps</span>
-                  <span class="badge-mini-sub">Production Proven</span>
+                  <span class="badge-mini-title">Full-Stack &amp; Linux</span>
+                  <span class="badge-mini-sub">Laravel &bull; MySQL &bull; SSH</span>
                 </div>
               </div>
-              <div class="floating-badge badge-bottom">
-                <span class="badge-year">IPK 3.77</span>
-                <span class="badge-sub">S1 Teknik Informatika</span>
+              <div class="floating-badge badge-left" data-depth="20">
+                <span class="badge-icon-chip badge-icon-gold">2+</span>
+                <div>
+                  <span class="badge-mini-title">Live Hospital Apps</span>
+                  <span class="badge-mini-sub">Production-Tested</span>
+                </div>
+              </div>
+              <div class="hero-quick-meta" aria-label="Ringkasan Profil">
+                <span><strong>IPK 3.77</strong> &bull; S1 Teknik Informatika</span>
+                <span>Sawahlunto, ID</span>
               </div>
             </div>
           </div>
@@ -122,15 +158,16 @@
               </div>
               <h2 class="hero-greeting reveal-item">Hi, I'm <span class="accent-italic">Fajar Mustaqim</span></h2>
               <h1 class="hero-title reveal-item">
-                Web Developer &amp; <span class="text-gradient">Linux Server Enthusiast</span>
+                <span class="hero-role-track"><span class="hero-role-animated" id="heroRoleText">Web Developer &amp;</span></span>
+                <span class="text-gradient">Linux Server Enthusiast</span>
               </h1>
               <p class="hero-desc reveal-item">
-                Lulusan S1 Teknik Informatika <strong>Universitas Putra Indonesia YPTK Padang</strong> (IPK <strong>3.77/4.00</strong>). Fokus utama pada pengembangan aplikasi web full-stack, manajemen database, analisis data &amp; administrasi server <strong>Linux Ubuntu</strong> (berpengalaman kerja langsung di <strong>RSUD Kota Sawahlunto</strong>), serta memiliki keahlian tambahan di bidang <strong>IT Support</strong>, jaringan, instalasi OS Windows, dan hardware PC.
+                Lulusan S1 Teknik Informatika <strong>Universitas Putra Indonesia YPTK Padang</strong> (IPK <strong>3.77/4.00</strong>). Fokus utama pada pengembangan aplikasi web full-stack, manajemen database, analisis data &amp; administrasi server <strong>Linux</strong> dengan <strong>pengalaman kerja rumah sakit</strong>, serta memiliki keahlian tambahan di bidang <strong>IT Support</strong>, jaringan, instalasi OS Windows, dan hardware PC.
               </p>
 
               <div class="hero-strengths reveal-item" aria-label="Keunggulan Utama">
                 <span class="strength-pill"><span class="strength-dot"></span>Full-Stack Web &amp; Linux Server</span>
-                <span class="strength-pill"><span class="strength-dot"></span>Pengalaman Kerja RSUD Sawahlunto</span>
+                <span class="strength-pill"><span class="strength-dot"></span>Pengalaman Kerja Rumah Sakit</span>
                 <span class="strength-pill"><span class="strength-dot"></span>+ Nilai Tambah: IT Support &amp; Jaringan</span>
               </div>
 
@@ -160,47 +197,42 @@
         <!-- Highlight Metrics Strip -->
         <div class="hero-highlights reveal-item">
           <div class="highlight-card">
-            <span class="highlight-num">3.77 / 4.00</span>
+            <span class="highlight-num">3.77 <small>/ 4.00</small></span>
             <span class="highlight-label">IPK S1 Teknik Informatika</span>
           </div>
           <div class="highlight-divider"></div>
           <div class="highlight-card">
             <span class="highlight-num">2 Live Apps</span>
-            <span class="highlight-label">Produksi di RSUD Sawahlunto</span>
+            <span class="highlight-label">Sistem Aktif di Produksi</span>
           </div>
           <div class="highlight-divider"></div>
           <div class="highlight-card">
-            <span class="highlight-num">Full-Stack + Linux</span>
-            <span class="highlight-label">Laravel, MySQL, Ubuntu &amp; SSH</span>
-          </div>
-          <div class="highlight-divider"></div>
-          <div class="highlight-card">
-            <span class="highlight-num">Since 2022</span>
-            <span class="highlight-label">Coding &amp; Server Practice</span>
+            <span class="highlight-num">Full-Stack &amp; Linux</span>
+            <span class="highlight-label">Laravel, MySQL, Linux &amp; SSH</span>
           </div>
         </div>
 
-        <!-- HRD Quick Value Strip -->
+        <!-- Editorial Value Pillars -->
         <div class="hrd-value-strip reveal-item">
           <div class="hrd-value-item">
             <span class="hrd-value-num">01</span>
             <div>
-              <h5>Real Work Experience</h5>
-              <p>Hasil pengalaman kerja langsung di RSUD Kota Sawahlunto — sistem aktif melayani publik &amp; operasional rumah sakit.</p>
+              <h5>Pengalaman Kerja Rumah Sakit</h5>
+              <p>Membangun dan memelihara sistem web aktif untuk layanan publik serta operasional rumah sakit.</p>
             </div>
           </div>
           <div class="hrd-value-item">
             <span class="hrd-value-num">02</span>
             <div>
               <h5>End-to-End Web &amp; Server</h5>
-              <p>Fokus utama pada Laravel, MySQL &amp; server Linux Ubuntu, didukung keahlian tambahan IT Support (jaringan, OS Windows &amp; hardware PC).</p>
+              <p>Laravel, MySQL, dan administrasi server Linux, ditunjang kemampuan IT Support, jaringan, serta hardware PC.</p>
             </div>
           </div>
           <div class="hrd-value-item">
             <span class="hrd-value-num">03</span>
             <div>
-              <h5>Fast Learner &amp; Analitis</h5>
-              <p>Lulusan IPK 3.77 dengan dasar kuat algoritma, machine learning (Python), dan manajemen sistem terstruktur.</p>
+              <h5>Analitis &amp; Terstruktur</h5>
+              <p>Berpikir sistematis dalam perancangan sistem, debugging, hingga pemodelan data dengan Python.</p>
             </div>
           </div>
         </div>
@@ -290,154 +322,187 @@
     <!-- Interactive Skills & Technical Expertise Section -->
     <section class="skills section-pad" id="skills">
       <div class="container">
-        <div class="section-header text-center mx-auto" style="max-width: 720px;">
-          <span class="section-kicker">Skills &amp; Technical Expertise</span>
-          <h2 class="section-title">Kompetensi <span class="accent-italic">Teknis</span> &amp; Penerapan</h2>
-          <p class="section-subtitle mx-auto">Klik setiap kategori untuk melihat detail teknologi, penerapan nyata, tools yang digunakan, serta proyek terkait.</p>
+        <div class="section-header editorial-header">
+          <div>
+            <span class="section-kicker">Skills &amp; Technical Expertise</span>
+            <h2 class="section-title">Kompetensi <span class="accent-italic">Teknis</span> &amp; Penerapan</h2>
+          </div>
+          <p class="section-subtitle">Pilih kategori di bawah untuk meninjau detail teknologi, implementasi nyata, stack tools, dan proyek terkait.</p>
         </div>
 
         <div class="skills-interactive-layout mt-5">
-          <!-- 9 Interactive Category Cards -->
-          <div class="skill-cat-grid" id="skillCategoryGrid" role="tablist" aria-label="Kategori Keahlian Teknis">
-            <button type="button" class="skill-cat-card active" data-skill-cat="programming" role="tab" aria-selected="true">
+          <!-- 9 Interactive Category Cards (Click to open Pop-up) -->
+          <div class="skill-cat-grid" id="skillCategoryGrid" aria-label="Kategori Keahlian Teknis">
+            <button type="button" class="skill-cat-card" data-skill-cat="programming">
               <div class="cat-top">
                 <span class="cat-badge">01</span>
                 <div class="cat-mini-logos">
-                  <img src="assets/icon/python.svg" alt="Python">
-                  <img src="assets/icon/php.svg" alt="PHP">
+                  <span class="logo-icon-box" title="Python"><img src="assets/icon/python.svg" alt="Python"></span>
+                  <span class="logo-icon-box" title="PHP"><img src="assets/icon/php.svg" alt="PHP"></span>
+                  <span class="logo-icon-box logo-icon-svg" title="Java">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#E76F00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"></path><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path><line x1="6" y1="2" x2="6" y2="4"></line><line x1="10" y1="2" x2="10" y2="4"></line><line x1="14" y1="2" x2="14" y2="4"></line></svg>
+                  </span>
+                  <span class="logo-icon-box logo-icon-svg" title="C# / .NET">
+                    <svg viewBox="0 0 24 24" width="20" height="20"><rect x="2" y="2" width="20" height="20" rx="5" fill="#68217A"/><text x="12" y="16" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF" font-family="sans-serif">C#</text></svg>
+                  </span>
                 </div>
               </div>
               <h4>Programming</h4>
-              <p>Python, PHP, Java, C#</p>
+              <p>Python, PHP, Java, C# — OOP, backend logic &amp; pemrosesan data.</p>
+              <span class="cat-cta">Lihat detail &amp; penerapan &rarr;</span>
             </button>
-            <button type="button" class="skill-cat-card" data-skill-cat="web" role="tab" aria-selected="false">
+
+            <button type="button" class="skill-cat-card" data-skill-cat="web">
               <div class="cat-top">
                 <span class="cat-badge">02</span>
                 <div class="cat-mini-logos">
-                  <img src="assets/icon/html.svg" alt="HTML5">
-                  <img src="assets/icon/css.svg" alt="CSS3">
-                  <img src="assets/icon/javascript.svg" alt="JavaScript">
-                  <img src="assets/icon/bootstrap.svg" alt="Bootstrap">
+                  <span class="logo-icon-box" title="HTML5"><img src="assets/icon/html.svg" alt="HTML5"></span>
+                  <span class="logo-icon-box" title="CSS3"><img src="assets/icon/css.svg" alt="CSS3"></span>
+                  <span class="logo-icon-box" title="JavaScript"><img src="assets/icon/javascript.svg" alt="JavaScript"></span>
+                  <span class="logo-icon-box" title="Bootstrap"><img src="assets/icon/bootstrap.svg" alt="Bootstrap"></span>
+                  <span class="logo-icon-box logo-icon-svg" title="Laravel">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#FF2D20" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5l4.5-2.5L13 5v5l-4.5 2.5L4 10V5z"></path><path d="M13 10l4.5-2.5L22 10v5l-4.5 2.5L13 15v-5z"></path><path d="M4 10l4.5 2.5v5L4 15v-5z"></path></svg>
+                  </span>
+                  <span class="logo-icon-box" title="GitHub"><img src="assets/icon/github.svg" alt="GitHub"></span>
                 </div>
               </div>
               <h4>Web Development</h4>
-              <p>HTML5, CSS3, JS, Bootstrap, Laravel</p>
+              <p>HTML5, CSS3, JS, Bootstrap, PHP, Laravel &amp; Git — Full-Stack Web App.</p>
+              <span class="cat-cta">Lihat detail &amp; penerapan &rarr;</span>
             </button>
-            <button type="button" class="skill-cat-card" data-skill-cat="database" role="tab" aria-selected="false">
+
+            <button type="button" class="skill-cat-card" data-skill-cat="database">
               <div class="cat-top">
                 <span class="cat-badge">03</span>
                 <div class="cat-mini-logos">
-                  <img src="assets/icon/mysql.svg" alt="MySQL">
+                  <span class="logo-icon-box" title="MySQL"><img src="assets/icon/mysql.svg" alt="MySQL"></span>
+                  <span class="logo-icon-box logo-icon-svg" title="SQL &amp; Relational Schema">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#00758F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"></path><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"></path></svg>
+                  </span>
+                  <span class="logo-icon-box logo-icon-svg" title="phpMyAdmin">
+                    <svg viewBox="0 0 24 24" width="20" height="20"><rect x="2" y="2" width="20" height="20" rx="5" fill="#F89C0E"/><text x="12" y="15.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFFFFF" font-family="sans-serif">SQL</text></svg>
+                  </span>
                 </div>
               </div>
               <h4>Database</h4>
-              <p>MySQL, Schema &amp; Relations</p>
+              <p>MySQL, phpMyAdmin, Schema Design, Foreign Key &amp; Optimasi Query SQL.</p>
+              <span class="cat-cta">Lihat detail &amp; penerapan &rarr;</span>
             </button>
-            <button type="button" class="skill-cat-card" data-skill-cat="linux" role="tab" aria-selected="false">
+
+            <button type="button" class="skill-cat-card" data-skill-cat="linux">
               <div class="cat-top">
                 <span class="cat-badge">04</span>
                 <div class="cat-mini-logos">
-                  <span class="logo-pill-svg" title="Ubuntu Linux"><svg viewBox="0 0 24 24" width="18" height="18" fill="#E95420"><circle cx="12" cy="12" r="10" fill="none" stroke="#E95420" stroke-width="2"/><circle cx="12" cy="4.5" r="2"/><circle cx="5.5" cy="16" r="2"/><circle cx="18.5" cy="16" r="2"/></svg></span>
-                  <span class="logo-pill-text">SSH</span>
+                  <span class="logo-icon-box logo-icon-svg" title="Linux (Ubuntu, Debian, Mint)">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#1F5B4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M6 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="10.5" cy="7.5" r="0.8" fill="#1F5B4A"/><circle cx="13.5" cy="7.5" r="0.8" fill="#1F5B4A"/></svg>
+                  </span>
+                  <span class="logo-icon-box logo-icon-svg" title="Bash CLI">
+                    <svg viewBox="0 0 24 24" width="20" height="20"><rect x="2" y="3" width="20" height="18" rx="4" fill="#1E2924"/><polyline points="6 15 10 11 6 7" fill="none" stroke="#46B994" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="12" y1="16" x2="18" y2="16" stroke="#DDB163" stroke-width="2" stroke-linecap="round"/></svg>
+                  </span>
+                  <span class="logo-icon-box logo-icon-svg" title="Remote SSH">
+                    <svg viewBox="0 0 24 24" width="20" height="20"><rect x="2" y="2" width="20" height="20" rx="5" fill="#1F5B4A"/><text x="12" y="15.5" text-anchor="middle" font-size="8" font-weight="800" fill="#FFFFFF" font-family="sans-serif">SSH</text></svg>
+                  </span>
                 </div>
               </div>
               <h4>Linux &amp; System Admin</h4>
-              <p>Ubuntu Native, CLI, SSH</p>
+              <p>Linux Native Server, Bash CLI, Permission &amp; Remote SSH.</p>
+              <span class="cat-cta">Lihat detail &amp; penerapan &rarr;</span>
             </button>
-            <button type="button" class="skill-cat-card" data-skill-cat="deployment" role="tab" aria-selected="false">
+
+            <button type="button" class="skill-cat-card" data-skill-cat="deployment">
               <div class="cat-top">
                 <span class="cat-badge">05</span>
                 <div class="cat-mini-logos">
-                  <span class="logo-pill-text">Apache</span>
-                  <span class="logo-pill-text">Nginx</span>
+                  <span class="logo-icon-box logo-icon-svg" title="Apache HTTP Server">
+                    <svg viewBox="0 0 24 24" width="20" height="20"><rect x="2" y="2" width="20" height="20" rx="5" fill="#D22128"/><path d="M15.5 5.5c-4 2-6.5 6.5-7 13 2-3 4.5-4.5 7.5-5-1.5-2.5-1-5.5-.5-8z" fill="#FFFFFF"/></svg>
+                  </span>
+                  <span class="logo-icon-box logo-icon-svg" title="Nginx">
+                    <svg viewBox="0 0 24 24" width="20" height="20"><rect x="2" y="2" width="20" height="20" rx="5" fill="#009639"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF" font-family="sans-serif">N</text></svg>
+                  </span>
+                  <span class="logo-icon-box logo-icon-svg" title="Public &amp; LAN Hosting">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#C28E3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                  </span>
                 </div>
               </div>
               <h4>Server Deployment</h4>
-              <p>Local/Public, Apache &amp; Nginx</p>
+              <p>Apache, Nginx, VirtualHost, LAN &amp; Public Production Hosting.</p>
+              <span class="cat-cta">Lihat detail &amp; penerapan &rarr;</span>
             </button>
-            <button type="button" class="skill-cat-card" data-skill-cat="virtualization" role="tab" aria-selected="false">
+
+            <button type="button" class="skill-cat-card" data-skill-cat="virtualization">
               <div class="cat-top">
                 <span class="cat-badge">06</span>
                 <div class="cat-mini-logos">
-                  <span class="logo-pill-text">Proxmox</span>
-                  <span class="logo-pill-text">VM</span>
+                  <span class="logo-icon-box logo-icon-svg" title="Proxmox VE">
+                    <svg viewBox="0 0 24 24" width="20" height="20"><rect x="2" y="2" width="20" height="20" rx="5" fill="#E57000"/><path d="M7 8l5 4-5 4M17 8l-5 4 5 4" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span class="logo-icon-box logo-icon-svg" title="Virtual Machine (VM)">
+                    <svg viewBox="0 0 24 24" width="20" height="20"><rect x="2" y="2" width="20" height="20" rx="5" fill="#1F5B4A"/><text x="12" y="15.5" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF" font-family="sans-serif">VM</text></svg>
+                  </span>
+                  <span class="logo-icon-box logo-icon-svg" title="LXC Container">
+                    <svg viewBox="0 0 24 24" width="20" height="20"><rect x="2" y="2" width="20" height="20" rx="5" fill="#3B6B5C"/><text x="12" y="15.5" text-anchor="middle" font-size="8" font-weight="800" fill="#FFFFFF" font-family="sans-serif">LXC</text></svg>
+                  </span>
                 </div>
               </div>
               <h4>Virtualization</h4>
-              <p>Proxmox VE, VM &amp; LXC</p>
+              <p>Proxmox VE, Virtual Machine (VM), LXC Container &amp; Lab Network.</p>
+              <span class="cat-cta">Lihat detail &amp; penerapan &rarr;</span>
             </button>
-            <button type="button" class="skill-cat-card" data-skill-cat="data" role="tab" aria-selected="false">
+
+            <button type="button" class="skill-cat-card" data-skill-cat="data">
               <div class="cat-top">
                 <span class="cat-badge">07</span>
                 <div class="cat-mini-logos">
-                  <img src="assets/icon/python.svg" alt="Python">
-                  <span class="logo-pill-text">ML</span>
+                  <span class="logo-icon-box" title="Python"><img src="assets/icon/python.svg" alt="Python"></span>
+                  <span class="logo-icon-box logo-icon-svg" title="Scikit-Learn &amp; ML">
+                    <svg viewBox="0 0 24 24" width="20" height="20"><rect x="2" y="2" width="20" height="20" rx="5" fill="#F7931E"/><text x="12" y="15.5" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF" font-family="sans-serif">ML</text></svg>
+                  </span>
+                  <span class="logo-icon-box logo-icon-svg" title="Microsoft Excel &amp; Data">
+                    <svg viewBox="0 0 24 24" width="20" height="20"><rect x="2" y="2" width="20" height="20" rx="5" fill="#217346"/><text x="12" y="15.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF" font-family="sans-serif">XLS</text></svg>
+                  </span>
                 </div>
               </div>
               <h4>Data &amp; Machine Learning</h4>
-              <p>K-Means, Linear Regression</p>
+              <p>K-Means Clustering, Linear Regression, Pandas &amp; Data Cleaning Python.</p>
+              <span class="cat-cta">Lihat detail &amp; penerapan &rarr;</span>
             </button>
-            <button type="button" class="skill-cat-card" data-skill-cat="itsupport" role="tab" aria-selected="false">
+
+            <button type="button" class="skill-cat-card" data-skill-cat="itsupport">
               <div class="cat-top">
                 <span class="cat-badge">08</span>
                 <div class="cat-mini-logos">
-                  <span class="logo-pill-text">OS</span>
-                  <span class="logo-pill-text">Net</span>
+                  <span class="logo-icon-box logo-icon-svg" title="Windows OS">
+                    <svg viewBox="0 0 24 24" width="19" height="19" fill="#0078D4"><path d="M3 5.5L10.5 4.4V11.5H3V5.5ZM11.5 4.2L21 2.8V11.5H11.5V4.2ZM3 12.5H10.5V19.6L3 18.5V12.5ZM11.5 12.5H21V21.2L11.5 19.8V12.5Z"/></svg>
+                  </span>
+                  <span class="logo-icon-box logo-icon-svg" title="PC Hardware">
+                    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#374151" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path></svg>
+                  </span>
+                  <span class="logo-icon-box logo-icon-svg" title="Jaringan LAN">
+                    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#1F5B4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="16" y="16" width="6" height="6" rx="1"></rect><path d="M5 16v-4h14v4"></path><line x1="12" y1="8" x2="12" y2="12"></line></svg>
+                  </span>
                 </div>
               </div>
               <h4>IT Support (Additional)</h4>
-              <p>Hardware PC, OS Windows &amp; Jaringan</p>
+              <p>Instalasi OS Windows, Perbaikan Hardware PC &amp; Jaringan LAN.</p>
+              <span class="cat-cta">Lihat detail &amp; penerapan &rarr;</span>
             </button>
-            <button type="button" class="skill-cat-card" data-skill-cat="softskills" role="tab" aria-selected="false">
+
+            <button type="button" class="skill-cat-card" data-skill-cat="softskills">
               <div class="cat-top">
                 <span class="cat-badge">09</span>
                 <div class="cat-mini-logos">
-                  <span class="logo-pill-text">Team</span>
-                  <span class="logo-pill-text">Logic</span>
+                  <span class="logo-icon-box logo-icon-svg" title="Kolaborasi Tim">
+                    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#1F5B4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                  </span>
+                  <span class="logo-icon-box logo-icon-svg" title="Analytical Problem Solving">
+                    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#C28E3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2h6c0-.8.4-1.5 1-2A7 7 0 0 0 12 2Z"></path></svg>
+                  </span>
                 </div>
               </div>
               <h4>Soft Skills</h4>
-              <p>Analytical &amp; Collaboration</p>
+              <p>Analytical Thinking, Troubleshooting &amp; Kolaborasi Lintas Tim.</p>
+              <span class="cat-cta">Lihat detail &amp; penerapan &rarr;</span>
             </button>
-          </div>
-
-          <!-- Dynamic Detail Panel -->
-          <div class="skill-detail-panel" id="skillDetailPanel" role="tabpanel">
-            <div class="skill-detail-header">
-              <div>
-                <span class="detail-kicker" id="detailKicker">01 • Programming &amp; Software Development</span>
-                <h3 class="detail-title" id="detailTitle">Programming</h3>
-              </div>
-              <span class="detail-level-pill" id="detailBadge">Hands-on Experience</span>
-            </div>
-
-            <p class="detail-desc" id="detailDesc"></p>
-
-            <div class="row g-4 mt-1">
-              <div class="col-md-6">
-                <div class="detail-box">
-                  <h5>Teknologi &amp; Kemampuan</h5>
-                  <ul class="detail-list" id="detailTechList"></ul>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="detail-box">
-                  <h5>Penerapan Praktis</h5>
-                  <ul class="detail-list" id="detailAppList"></ul>
-                </div>
-              </div>
-            </div>
-
-            <div class="detail-footer mt-4">
-              <div class="detail-meta-group">
-                <span class="meta-label">Tools &amp; Stack:</span>
-                <div class="detail-tags" id="detailTools"></div>
-              </div>
-              <div class="detail-meta-group">
-                <span class="meta-label">Proyek Terkait:</span>
-                <div class="detail-projects" id="detailProjects"></div>
-              </div>
-            </div>
           </div>
         </div>
       </div>
@@ -447,30 +512,32 @@
     <!-- Hands-on Experience & Technical Environment -->
     <section class="experience section-pad" id="experience">
       <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">Practical Knowledge</span>
-          <h2 class="section-title">Hands-on Experience &amp; <span class="accent-italic">Technical Environment</span></h2>
+        <div class="section-header editorial-header">
+          <div>
+            <span class="section-kicker">Practical Knowledge</span>
+            <h2 class="section-title">Hands-on Experience &amp; <span class="accent-italic">Technical Environment</span></h2>
+          </div>
           <p class="section-subtitle">Pengalaman praktik langsung membangun, mengelola, dan menguji aplikasi pada lingkungan Linux, SSH, virtualisasi, serta deployment lokal maupun publik.</p>
         </div>
 
         <div class="row g-4 mt-2">
-          <!-- 1. Personal Ubuntu Server Environment -->
+          <!-- 1. Personal Linux Server Environment -->
           <div class="col-lg-6">
             <div class="exp-card h-100">
               <div class="exp-head">
                 <span class="exp-num">01</span>
                 <div>
-                  <h3>Personal Ubuntu Server Environment</h3>
-                  <span class="exp-sub">Native Linux Ubuntu Laptop (Non-VM)</span>
+                  <h3>Personal Linux Server Environment</h3>
+                  <span class="exp-sub">Native Linux Laptop (Non-VM)</span>
                 </div>
               </div>
-              <p class="exp-desc">Memiliki satu laptop khusus yang diinstal sistem operasi <strong>Linux Ubuntu secara penuh (native installation)</strong> sebagai perangkat praktik pengembangan, server lokal, dan pengujian aplikasi.</p>
-              <div class="ubuntu-terminal-preview" aria-label="Ilustrasi terminal Ubuntu">
+              <p class="exp-desc">Memiliki satu laptop khusus yang diinstal sistem operasi <strong>Linux secara penuh (native installation)</strong> — meliputi distro berbasis <strong>Debian, Ubuntu, dan Linux Mint</strong> — sebagai perangkat praktik pengembangan, server lokal, dan pengujian aplikasi.</p>
+              <div class="ubuntu-terminal-preview" aria-label="Ilustrasi terminal Linux">
                 <div class="term-bar">
                   <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-                  <span class="term-title">fajar@ubuntu-lab:~</span>
+                  <span class="term-title">fajar@linux-lab:~</span>
                 </div>
-                <pre class="term-body"><code>$ lsb_release -ds   # Ubuntu LTS Native
+                <pre class="term-body"><code>$ uname -sr &amp;&amp; lsb_release -ds   # Linux Native
 $ systemctl status apache2 mysql
 $ php artisan serve --host=0.0.0.0</code></pre>
               </div>
@@ -617,22 +684,24 @@ $ php artisan serve --host=0.0.0.0</code></pre>
     <section class="environment section-pad" id="environment">
       <div class="container">
         <div class="env-showcase-card">
-          <div class="section-header text-center mx-auto" style="max-width: 760px;">
-            <span class="section-kicker">My Technical Environment</span>
-            <h2 class="section-title">Beyond Coding – Building &amp; Managing <span class="accent-italic">My Own Server Environment</span></h2>
-            <p class="section-subtitle mx-auto">Exploring Linux, Server Administration, Virtualization, and Web Deployment through hands-on practice.</p>
+          <div class="row align-items-start g-4 mb-4">
+            <div class="col-lg-6">
+              <span class="section-kicker">My Technical Environment</span>
+              <h2 class="section-title mb-0">Beyond Coding &mdash; <span class="accent-italic">Own Server Environment</span></h2>
+            </div>
+            <div class="col-lg-6">
+              <p class="env-lead mb-0">
+                Memiliki lingkungan praktik berbasis <strong>Linux</strong> pada perangkat laptop khusus untuk menjalankan website dan proyek secara mandiri, sekaligus mempelajari administrasi server jarak jauh menggunakan <strong>SSH</strong> serta virtualisasi dengan <strong>Proxmox VE</strong> sebagai infrastruktur pembelajaran terpisah.
+              </p>
+            </div>
           </div>
-
-          <p class="env-lead text-center mx-auto mt-3">
-            Saya memiliki lingkungan praktik berbasis <strong>Ubuntu</strong> pada perangkat laptop khusus untuk menjalankan website dan proyek secara mandiri, sekaligus mempelajari administrasi server jarak jauh menggunakan <strong>SSH</strong> serta konsep virtualisasi dengan <strong>Proxmox VE</strong> sebagai teknologi infrastruktur yang dipelajari secara terpisah.
-          </p>
 
           <!-- Clean Architecture Illustration -->
           <div class="arch-grid mt-5">
             <div class="arch-node">
               <div class="arch-icon">OS</div>
-              <h5>Laptop Ubuntu</h5>
-              <span>Native Linux Ubuntu untuk server lokal &amp; dev</span>
+              <h5>Laptop Linux</h5>
+              <span>Native Linux (Debian / Ubuntu / Mint) untuk server lokal &amp; dev</span>
             </div>
             <div class="arch-node">
               <div class="arch-icon">SSH</div>
@@ -751,6 +820,54 @@ $ php artisan serve --host=0.0.0.0</code></pre>
                 <span>Kunjungi Website Live</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
               </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skill Detail Pop-up Modal -->
+    <div class="modal fade" id="skillModal" tabindex="-1" aria-labelledby="detailTitle" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content lux-modal skill-modal-content">
+          <div class="modal-header border-0 pb-2 align-items-start">
+            <div>
+              <span class="detail-kicker" id="detailKicker">01 • Programming &amp; Software Development</span>
+              <h4 class="detail-title mt-1" id="detailTitle">Programming</h4>
+            </div>
+            <div class="d-flex align-items-center gap-2 ms-auto">
+              <span class="detail-level-pill" id="detailBadge">Hands-on Experience</span>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+          </div>
+          <div class="modal-body pt-2">
+            <div class="skill-modal-logos mb-3" id="detailLogos"></div>
+            <p class="detail-desc" id="detailDesc"></p>
+
+            <div class="row g-3 mt-1">
+              <div class="col-md-6">
+                <div class="detail-box h-100">
+                  <h5>Teknologi &amp; Kemampuan</h5>
+                  <ul class="detail-list" id="detailTechList"></ul>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="detail-box h-100">
+                  <h5>Penerapan Nyata &amp; Dampak</h5>
+                  <ul class="detail-list" id="detailAppList"></ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-footer mt-4">
+              <div class="detail-meta-group">
+                <span class="meta-label">Tools &amp; Stack:</span>
+                <div class="detail-tags" id="detailTools"></div>
+              </div>
+              <div class="detail-meta-group">
+                <span class="meta-label">Proyek &amp; Pengalaman Terkait:</span>
+                <div class="detail-projects" id="detailProjects"></div>
+              </div>
             </div>
           </div>
         </div>
